@@ -48,10 +48,16 @@ class Spacecraft(SpaceVehicle):
         self._crew_members.append(astronaut_id)
         self.update_status("Assigned")
 
+    
     def remove_crew(self, astronaut_id):
 
         if self.status not in ("Available", "Assigned"):
             raise ValueError("Crew removal is not allowed.")
+
+        if not isinstance(astronaut_id, str) or not astronaut_id.strip():
+            raise ValueError("Invalid astronaut ID.")
+
+        astronaut_id = astronaut_id.strip()
 
         if astronaut_id not in self._crew_members:
             raise ValueError("Astronaut not found.")
@@ -61,6 +67,20 @@ class Spacecraft(SpaceVehicle):
         if not self._crew_members:
             self.update_status("Available")
 
+    def clear_recovered_crew(self):
+        if self.status != "Maintenance":
+            raise ValueError("Recovery requires maintenance status.")
+        self._crew_members.clear()
+
+    def clear_completed_crew(self):
+
+        if self.status != "Completed":
+            raise ValueError(
+                "Crew can only be cleared after mission completion."
+            )
+
+        self._crew_members.clear()
+    
     def launch(self):
 
         if self.status != "Assigned":

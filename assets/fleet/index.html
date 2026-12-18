@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset=utf-8><style>
+*{box-sizing:border-box}body{margin:0;background:#101216;color:#edf0f4;font:13px system-ui}main{background:#191c21;border:1px solid #363a41}header,footer,section,nav{display:flex;align-items:center;gap:12px;padding:10px 13px;flex-wrap:wrap}header{justify-content:space-between}header b{font-weight:550}small{color:#bac1cd;font-size:11px}#stage{position:relative;aspect-ratio:2;overflow:hidden;background:#080f1e}img,canvas{position:absolute;inset:0;width:100%;height:100%}img{opacity:.66;filter:saturate(.65)}button,select{background:#25282e;border:1px solid #414750;color:#f6f6f7;padding:6px 10px;border-radius:4px;font:inherit;cursor:pointer}button:hover,button:focus-visible{border-color:#e4b17a}#play{background:#ddb17e;color:#141618;min-width:60px}#seek{flex:1;min-width:60px;accent-color:#ddb17e}section{background:#10151c;font:12px monospace;justify-content:space-between}nav{border-top:1px solid #363a41;gap:6px;max-height:102px;overflow:auto}nav button{font:12px monospace;overflow-wrap:anywhere;max-width:100%}nav button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}.pin{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:#11151a99;border:1px solid var(--ink);display:grid;place-content:center;padding:0}.pin:before,nav button:before{content:'';display:inline-block;background:var(--ink);width:9px;height:9px;border-radius:50%}.craft:before{border-radius:0;transform:rotate(45deg)}nav button:before{margin-right:8px}.pin[aria-pressed=true]{z-index:2;box-shadow:0 0 0 4px #ffffff35}.pin:hover{z-index:3}.pin span{position:absolute;left:27px;top:1px;background:#070d17e6;padding:4px;color:var(--ink);font:11px monospace;white-space:nowrap;max-width:95px;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.pin[aria-pressed=false]:not(:hover):not(:focus) span{display:none}.pin.edge span{left:auto;right:27px}main:fullscreen{display:flex;flex-direction:column;justify-content:center;overflow:auto;background:#0c1016}main:fullscreen #stage{width:min(100%,calc((100vh - 220px)*2));margin:auto;flex:none}#clock{font:12px monospace}footer{gap:7px}#details{overflow-wrap:anywhere}
+</style><main><header><b id="heading">Earth orbit</b><small><span style="color:#68d7e1">● Satellite</span>　<span style="color:#f0b570">◆ Spacecraft</span></small><button id="full">Fullscreen</button></header>
+<div id="stage"><img alt="Earth surface"><canvas></canvas></div>
+<section><b id="details"></b><span id="coords"></span></section>
+<footer><button id="play">Play</button><button id="reset">Reset</button><input id="seek" type="range" min="0" max="180" step=".01" value="0" aria-label="Simulation time in minutes"><span id="clock"></span><select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="5">5×</option></select></footer>
+<nav aria-label="Select an Earth vehicle"></nav><small style="display:block;padding:0 13px 10px">Simulated paths · Fixed Earth · Select a marker for telemetry</small></main>
+<script>
+const $=k=>document.getElementById(k),main=document.querySelector('main'),stage=$('stage'),can=document.querySelector('canvas'),ctx=can.getContext('2d'),nav=document.querySelector('nav'),rad=Math.PI/180;
+const send=(type,args={})=>parent.postMessage({isStreamlitMessage:true,type:'streamlit:'+type,...args},'*');
+let items=[],focus,t=0,running=false,last=0,id=0,version='';
+function project(o,min){
+ const a=o.phase+min/o.period*2*Math.PI,y=Math.asin(Math.sin(a)*Math.sin(o.inclination*rad))/rad,x=((Math.atan2(Math.sin(a)*Math.cos(o.inclination*rad),Math.cos(a))/rad+o.node+540)%360)-180;
+ return [(x+180)/360,(90-y)/180,x,y]
+}
+function paths(){
+ const w=can.width=1200,h=can.height=600;
+ ctx.lineWidth=1;ctx.strokeStyle='#cad7e42b';ctx.beginPath();
+ for(let i=0;i<=12;i++){ctx.moveTo(i*100,0);ctx.lineTo(i*100,h);ctx.moveTo(0,i*100);ctx.lineTo(w,i*100)}ctx.stroke();
+ for(let o of items){
+ ctx.beginPath();ctx.strokeStyle=o.ink;ctx.globalAlpha=o.id===focus?1:.54;ctx.lineWidth=o.id===focus?3:2;let prev=-10;
+ for(let j=0;j<=360;j++){let [x,y]=project(o,j*o.period/360);if(Math.abs(x-prev)>.5)ctx.moveTo(x*w,y*h);else ctx.lineTo(x*w,y*h);prev=x}ctx.stroke();ctx.globalAlpha=1;
+ for(let b of [o.pin,o.chip])b.setAttribute('aria-pressed',String(o.id===focus))
+ }
+}
+function paint(){
+ for(let o of items){
+ let [x,y,lon,lat]=project(o,t);
+ o.pin.style.left='clamp(12px,'+100*x+'%,100% - 12px)';o.pin.style.top='clamp(12px,'+100*y+'%,100% - 12px)';o.pin.classList.toggle('edge',x>.68);
+ if(o.id===focus){
+ $('details').textContent=o.id+' · '+o.mission_id+' · '+o.altitude+' km'+(o.assumed_altitude?' (assumed)':'')+' · Fuel '+o.fuel+'%';
+ $('coords').textContent=Math.abs(lat).toFixed(1)+'°'+(lat>=0?'N':'S')+'  '+Math.abs(lon).toFixed(1)+'°'+(lon>=0?'E':'W')
+ }}
+ $('clock').textContent=t.toFixed(1)+' min';$('seek').value=t
+}
+function select(o){if(focus===o.id)return;focus=o.id;paths();paint();send('setComponentValue',{value:{id:o.id,at:Date.now()},dataType:'json'})}
+function tick(now){if(!running||document.hidden)return;if(now-last>=45){t=(t+Math.min(180,now-last)/1000*Number($('speed').value))%180;last=now;paint()}id=requestAnimationFrame(tick)}
+function play(v){cancelAnimationFrame(id);running=v;$('play').textContent=v?'Pause':'Play';last=performance.now();if(v)id=requestAnimationFrame(tick)}
+$('play').onclick=()=>play(!running);$('reset').onclick=()=>{play(false);t=0;paint()};$('seek').oninput=e=>{t=+e.target.value;paint()};
+document.onvisibilitychange=()=>{if(document.hidden)play(false)};
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await main.requestFullscreen()}catch{$('full').textContent='Fullscreen unavailable'}};
+document.onfullscreenchange=()=>{$('full').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen'};
+new ResizeObserver(()=>{if(!document.fullscreenElement)send('setFrameHeight',{height:Math.ceil(main.getBoundingClientRect().height)+2})}).observe(main);
+window.addEventListener('message',e=>{
+ if(e.source!==parent||e.data.type!=='streamlit:render')return;
+ const d=e.data.args;focus=d.focus;
+ const key=JSON.stringify(d.objects);
+ if(version!==key){
+ version=key;items=d.objects;stage.querySelectorAll('button').forEach(b=>b.remove());nav.replaceChildren();
+ for(let o of items){
+ const sat=o.type==='Satellite';o.ink=sat?'#68d7e1':'#f0b570';
+ for(let name of ['pin','chip']){
+ const b=o[name]=document.createElement('button');b.className=name+(sat?'':' craft');b.style.setProperty('--ink',o.ink);b.title=o.name+' · '+o.mission;b.setAttribute('aria-label','Select '+o.id);b.onclick=()=>select(o);
+ if(name==='pin'){const s=document.createElement('span');s.textContent=o.id;b.append(s);stage.append(b)}else{b.textContent=o.id+' · '+o.name;nav.append(b)}
+ }}
+ $('heading').textContent='Earth orbit · '+items.length+' active'
+ }
+ if(document.querySelector('img').getAttribute('src')!==d.texture)document.querySelector('img').src=d.texture;
+ paths();paint()
+});send('componentReady',{apiVersion:1})
+</script></html>

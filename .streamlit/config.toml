@@ -1,0 +1,24 @@
+[theme]
+base = "dark"
+primaryColor = "#D9A66C"
+backgroundColor = "#101216"
+secondaryBackgroundColor = "#202329"
+textColor = "#E4EAF2"
+font = "sans serif"
+blueColor = "#72B8DC"
+greenColor = "#42C9A1"
+yellowColor = "#E4B876"
+redColor = "#E17C83"
+borderColor = "#353940"
+
+[theme.sidebar]
+backgroundColor = "#17191e"
+secondaryBackgroundColor = "#272b32"
+textColor = "#CFDCE9"
+borderColor = "#34373e"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+enableStaticServing = true

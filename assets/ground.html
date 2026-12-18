@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#171a20;color:#cdd8e3;font:12px 'Segoe UI',sans-serif}#map{position:relative;overflow:hidden;max-width:720px;margin:auto}img{display:block;width:100%}#dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#ffd299;border:2px solid white;width:12px;height:12px;box-shadow:0 0 0 6px #e6b87744}footer,header{display:flex;gap:10px;padding:9px 12px;align-items:center;justify-content:space-between}header{font:12px monospace;color:#bfcddc}input{flex:1;min-width:38px;accent-color:#d8a56b}button{cursor:pointer;background:#292e35;border:1px solid #484e58;color:white;padding:6px 10px;border-radius:4px}#run{color:#12151a;background:#dfb37f;width:64px}output{font:12px monospace}
+</style>
+<div id="map"><img src="data:image/jpeg;base64,IMAGE_DATA" alt="Simulated ground track"><i id="dot"></i></div>
+<header><span id="coords"></span><span id="period"></span></header>
+<footer><button id="run">Play</button><button id="back">Reset</button><input aria-label="Simulated orbital time" type="range" id="seek" min="0" max="10000" value="0"><output id="elapsed"></output></footer>
+<script>
+const [inc,node,phase,period]=ELEMENTS,$=id=>document.getElementById(id),deg=Math.PI/180;
+let t=0,playing=false,last=0,raf;
+function paint(){
+ const a=phase+2*Math.PI*t/period,lon=((Math.atan2(Math.sin(a)*Math.cos(inc*deg),Math.cos(a))/deg+node+540)%360)-180,lat=Math.asin(Math.sin(a)*Math.sin(inc*deg))/deg;
+ $('dot').style.left=(50+lon/3.6)+'%';$('dot').style.top=(50-lat/1.8)+'%';
+ $('coords').textContent=Math.abs(lat).toFixed(1)+'° '+(lat<0?'S':'N')+'  /  '+Math.abs(lon).toFixed(1)+'° '+(lon<0?'W':'E');
+ $('period').textContent='Orbit '+period.toFixed(1)+' min';
+ $('elapsed').textContent=t.toFixed(1)+' min';$('seek').value=t/period*10000;
+}
+function step(now){if(!playing)return;if(now-last>=40){t=(t+(now-last)*period/40000)%period;last=now;paint()}raf=requestAnimationFrame(step)}
+function set(v){cancelAnimationFrame(raf);playing=v;$('run').textContent=v?'Pause':'Play';last=performance.now();if(v)raf=requestAnimationFrame(step)}
+$('run').onclick=()=>set(!playing);$('back').onclick=()=>{set(false);t=0;paint()};$('seek').oninput=e=>{t=period*e.target.value/10000;paint()};
+document.onvisibilitychange=()=>{if(document.hidden)set(false)};paint()
+</script>

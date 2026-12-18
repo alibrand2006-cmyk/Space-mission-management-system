@@ -1,0 +1,71 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;color:#edf2fa;background:#10151e;font:13px system-ui}main{position:relative}canvas{width:100%;height:320px;display:block}header,aside{position:absolute;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;text-shadow:0 2px 4px #000}header{top:16px;font:12px monospace;color:#dfbb8b}aside{bottom:15px}strong{font-weight:500;font-size:21px}span{max-width:75%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}footer{display:flex;gap:12px;align-items:center;height:50px;padding:0 14px}progress{flex:1;min-width:40px;accent-color:#deb180}button{background:#212b38;color:white;border:1px solid #506073;padding:6px 12px;border-radius:4px;cursor:pointer}small{color:#b6c5d3}
+</style><main><canvas></canvas><header><span id="route"></span>SIMULATION</header><aside><strong id="phase">Preparing flight</strong><small id="pct"></small></aside></main><footer><button id="hold">Pause</button><progress max="1" value="0"></progress><button id="skip">Skip to arrival</button></footer>
+<script>
+const send=(type,opt={})=>parent.postMessage({isStreamlitMessage:true,type:'streamlit:'+type,...opt},'*');
+const $=id=>document.getElementById(id),c=document.querySelector('canvas'),g=c.getContext('2d'),pi=Math.PI;
+let token,paused=false,elapsed=0,last=0,done=false;
+function sphere(url,kind){return new Promise(resolve=>{
+ const out=document.createElement('canvas');out.width=out.height=480;const ctx=out.getContext('2d');
+ const im=new Image();im.onerror=()=>resolve(null);im.onload=()=>{
+ const map=document.createElement('canvas');map.width=im.width;map.height=im.height;
+ const m=map.getContext('2d');m.drawImage(im,0,0);const s=m.getImageData(0,0,im.width,im.height).data;
+ const result=ctx.createImageData(480,480),d=result.data;
+ for(let j=0;j<480;j++)for(let i=0;i<480;i++){
+ let x=(i-239.5)/240,y=(j-239.5)/240,z=1-x*x-y*y;if(z<=0)continue;z=Math.sqrt(z);
+ let u=(Math.atan2(x,z)/pi/2+.59)%1,v=Math.acos(-y)/pi;
+ let k=4*(Math.floor(v*im.height)*im.width+Math.floor(u*im.width)),p=4*(480*j+i),sun=Math.max(0,-.73*x-.42*y+.54*z),light=.09+.98*Math.sqrt(sun);
+ let rim=(1-z)**3*(.18+sun);
+ for(let a=0;a<3;a++)d[p+a]=s[k+a]*light+rim*(kind==='earth'?[32,121,217]:kind==='mars'?[105,53,25]:[50,50,50])[a];
+ d[p+3]=255}
+ ctx.putImageData(result,0,0);resolve(out)};
+ if(url)im.src=url;else resolve(null)
+})}
+function ship(x,y,a,scale,thrust,sat){
+ g.save();g.translate(x,y);g.rotate(a);g.scale(scale,scale);
+ if(thrust){let f=g.createLinearGradient(0,16,0,95);f.addColorStop(0,'#fff9d0');f.addColorStop(.3,'#f59748');f.addColorStop(1,'transparent');g.fillStyle=f;g.beginPath();g.moveTo(-6,15);g.lineTo(0,89+5*Math.sin(elapsed*37));g.lineTo(6,15);g.fill()}
+ if(!thrust)for(let sign of [-1,1]){g.fillStyle='#a7b1be';g.fillRect(0,-1,sign*40,2);for(let k=0;k<5;k++){g.fillStyle='#3868a5';g.fillRect(sign*(14+k*6),-7,sign*5,14)}}
+ g.fillStyle='#626c77';g.fillRect(-6,13,12,6);
+ let paint=g.createLinearGradient(-9,0,9,0);paint.addColorStop(0,'#8b98ab');paint.addColorStop(.35,'#fff');paint.addColorStop(1,'#647388');
+ g.fillStyle=sat&&!thrust?'#d7ab60':paint;g.beginPath();g.moveTo(-9,14);g.lineTo(-9,-11);g.lineTo(0,thrust?-42:-22);g.lineTo(9,-11);g.lineTo(9,14);g.fill();g.fillStyle='#394352';g.fillRect(-9,-9,18,5);g.restore()
+}
+async function start(D){
+ token=D.token;send('setFrameHeight',{height:372});$('route').textContent=D.mid+'  /  '+D.vehicle+'   ·   Earth → '+D.target;
+ const [earth,planet]=await Promise.all([sphere(D.earth,'earth'),sphere(D.planet,D.body)]);
+ const local=D.body==='earth',target=local?earth:planet;
+ const stars=Array.from({length:190},()=>[Math.random(),Math.random(),Math.random()]);
+ function globe(im,x,y,r){if(!im)return;g.save();g.translate(x,y);g.drawImage(im,-r,-r,r*2,r*2);g.restore()}
+ function draw(){
+ const w=c.clientWidth,h=320;if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ const t=elapsed,p=Math.min(1,t/18),u=Math.max(0,Math.min(1,(t-4)/9)),ease=u*u*(3-2*u),orbit=Math.max(0,(t-13)/5);
+ g.fillStyle='#060c16';g.fillRect(0,0,w,h);for(let [x,y,s] of stars){g.fillStyle='rgba(206,224,255,'+(.14+s*.65)+')';g.fillRect((x*w+w-30*ease)%w,y*h,.4+s*1.25,.4+s*1.25)}
+ let cx=w*.72,cy=151,r=Math.min(89,w*.19),start=w*.18;
+ if(t<4){
+ const f=t/4;g.globalAlpha=Math.min(1,(4-t)*4);globe(earth,w*.47,265+1.3*w,1.3*w);
+ ship(w*.46+w*.14*f*f,231-140*f*f,.65*f,1.2-.45*f,true,false);g.globalAlpha=1
+ }else{
+ g.globalAlpha=Math.min(1,(t-4)*4);let x=start+(cx-r*1.34+start*-1)*ease,y=151-90*Math.sin(pi*ease);
+ if(!local)globe(earth,start-60-120*ease,190,59);
+ globe(target,cx,cy,r*(.52+.48*ease));
+ if(!target){g.strokeStyle='#e2b879';g.beginPath();g.arc(cx,cy,12,0,2*pi);g.stroke();g.fillStyle='#e2b879';g.fillText(D.target.slice(0,24),cx-30,cy+30)}
+ g.strokeStyle='#8dd1da88';g.setLineDash([4,5]);g.beginPath();for(let i=0;i<=100;i++)g.lineTo(start+(cx-r*1.34-start)*i/100,151-90*Math.sin(pi*i/100));g.stroke();g.setLineDash([]);
+ if(orbit>0){const a=pi+orbit*1.67*pi;g.strokeStyle='#9cdbdc99';g.beginPath();g.ellipse(cx,cy,r*1.34,r*1.22,0,0,2*pi);g.stroke();x=cx+r*1.34*Math.cos(a);y=cy+r*1.22*Math.sin(a)}
+ ship(x,y,orbit?orbit*1.67*pi:pi/2,.74,false,D.satellite);g.globalAlpha=1
+ }
+ $('phase').textContent=t<4?'Liftoff':t<10?(local?'Orbital ascent':'Transfer'):t<13?'Approach':t<18?(target?'Orbit insertion':'Final approach'):(D.auto?'Destination reached':'Destination reached');
+ $('pct').textContent=Math.floor(p*100)+'%';document.querySelector('progress').value=p
+ }
+ function tick(now){
+ if(done)return;
+ if(!paused&&!document.hidden&&now-last>=40){elapsed=Math.min(18,elapsed+Math.min(.12,(now-last)/1000));last=now;draw()}
+ if(elapsed>=18){done=true;draw();$('hold').disabled=$('skip').disabled=true;setTimeout(()=>send('setComponentValue',{value:token,dataType:'json'}),1200);return}
+ if(!paused&&!document.hidden)requestAnimationFrame(tick)
+ }
+ $('hold').onclick=()=>{paused=!paused;$('hold').textContent=paused?'Resume':'Pause';if(!paused){last=performance.now();requestAnimationFrame(tick)}};
+ $('skip').onclick=()=>{elapsed=18;tick(performance.now())};
+ document.onvisibilitychange=()=>{last=performance.now();if(!document.hidden&&!paused)requestAnimationFrame(tick)};
+ last=performance.now();draw();requestAnimationFrame(tick)
+}
+window.addEventListener('message',e=>{if(e.source===parent&&e.data.type==='streamlit:render'&&e.data.args.token!==token)start(e.data.args)});
+send('componentReady',{apiVersion:1});
+</script>
