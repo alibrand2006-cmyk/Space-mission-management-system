@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from services.file_manager import FileManager
+from services.mission_control import MissionControl
 from services.registry import apply_change, get_control
 
 st.set_page_config(page_title="OrbitOps | Mission Control", layout="wide", initial_sidebar_state="expanded")
@@ -34,9 +35,15 @@ def page_styles(image_name, image_mtime, css_mtime):
     return css + ".oo-console-header[class] { --scene: url(" + url + ") }"
 
 
-@st.cache_resource(show_spinner=False)
 def page_module(filename):
     path = ROOT / "pages" / filename
+    # A hot reload can replace the backend class while cached views still
+    # reference the old one. Reload those views without relaxing validation.
+    return load_view(path, path.stat().st_mtime_ns, id(MissionControl))
+
+
+@st.cache_resource(show_spinner=False, max_entries=16)
+def load_view(path, modified_ns, control_class_id):
     spec = importlib.util.spec_from_file_location("orbitops_" + path.stem, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
