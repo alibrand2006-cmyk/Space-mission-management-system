@@ -96,7 +96,7 @@ header[data-testid="stHeader"]{background:rgba(8,17,29,.94);height:2.5rem;border
 [data-testid="stTabs"] [data-baseweb="tab-panel"]{padding-top:.55rem;}
 
 @font-face{font-family:Inter;src:url('/app/static/400.woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url('/app/static/500.woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url('/app/static/400.woff2');font-weight:500;font-display:swap}
 @font-face{font-family:Inter;src:url('/app/static/600.woff2');font-weight:600 900;font-display:swap}
 .stApp{background:#101216;color:#e4eaf2}
 .stApp,.stApp :is(h1,h2,h3,p,input,button,select,[data-baseweb=select]){font-family:Inter,'Segoe UI',sans-serif}
@@ -114,8 +114,8 @@ header[data-testid=stHeader]{background:#101216;border:none}
 [data-testid=stPageLink] a{transition:background .16s ease}
 [data-testid=stPageLink] a:is([aria-current=page],[aria-selected=true]){background:#36302a!important;box-shadow:inset 3px 0 #d8a56b}
 .oo-console-header{position:relative;isolation:isolate;overflow:hidden;min-height:154px;background:#090f19;padding:22px 3%;border-block:1px solid #28374b;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}
-.oo-console-header:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090f19 1%,#090f19ed 25%,transparent 65%),var(--scene,url('/app/static/earth.jpg')) right center/auto 100% no-repeat}
-.scene-1{min-height:202px}.scene-2{--scene:url('/app/static/ship.jpg')}.scene-3{--scene:url('/app/static/crew.jpg')}.scene-4{--scene:url('/app/static/sat.jpg')}
+.oo-console-header:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090f19 1%,#090f19ed 25%,transparent 65%),var(--scene) right center/auto 100% no-repeat}
+.scene-1{--scene:url('/app/static/earth.jpg');min-height:202px}.scene-2{--scene:url('/app/static/ship.jpg')}.scene-3{--scene:url('/app/static/crew.jpg')}.scene-4{--scene:url('/app/static/sat.jpg')}
 .scene-5{--scene:url('/app/static/mars.jpg')}.scene-6{--scene:url('/app/static/launch.jpg')}.scene-7{--scene:url('/app/static/stars.jpg');min-height:92px;flex-direction:row;justify-content:space-between;align-items:center}.scene-8{--scene:url('/app/static/moon.jpg')}
 .oo-console-header h1,.oo-console-header h1.oo-topbar-title{font-size:clamp(25px,2.5vw,38px)!important;font-weight:500!important;letter-spacing:-.045em!important;padding:0!important}
 .scene-1 h1{font-size:clamp(32px,3.3vw,52px)!important}
@@ -148,8 +148,8 @@ header[data-testid=stHeader]{background:#101216;border:none}
 .rail{display:flex;gap:22px;overflow:auto;padding:14px 0;border-top:1px solid #32445a}
 .rail article{min-width:185px;flex:1;border-top:2px solid var(--ink);padding:10px 0;overflow-wrap:anywhere}
 .rail small{color:var(--ink);font:12px Consolas,monospace}.rail strong{display:block;font:500 14px Inter,sans-serif;margin:8px 0}.rail span{color:#a6b7c9;font-size:12px}
-@media(max-width:800px){.oo-console-header:before{background:linear-gradient(90deg,#090f19 0%,#090f19bd 48%,#090f1911),var(--scene,url('/app/static/earth.jpg')) 65% center/auto 100% no-repeat}.oo-console-header p{max-width:65%}.oo-kpi{flex-basis:50%;padding:10px}.oo-kpis{padding:0}.oo-kpi-note{display:none}.oo-kpi-value{font-size:24px}.oo-topbar-right{flex-wrap:wrap}.oo-console-header{padding-left:16px}}
-@media(min-width:801px){.oo-console-header:before{left:auto;width:100%;max-width:calc(154px * 4.1);mask-image:linear-gradient(90deg,transparent 0%,black 34%);background:var(--scene,url('/app/static/earth.jpg')) right center/cover no-repeat}.scene-1:before{max-width:835px;mask-image:linear-gradient(90deg,transparent 0%,#0003 22%,black 55%)}.scene-7:before{max-width:490px}}
+@media(max-width:800px){.oo-console-header:before{background:linear-gradient(90deg,#090f19 0%,#090f19bd 48%,#090f1911),var(--scene) 65% center/auto 100% no-repeat}.oo-console-header p{max-width:65%}.oo-kpi{flex-basis:50%;padding:10px}.oo-kpis{padding:0}.oo-kpi-note{display:none}.oo-kpi-value{font-size:24px}.oo-topbar-right{flex-wrap:wrap}.oo-console-header{padding-left:16px}}
+@media(min-width:801px){.oo-console-header:before{left:auto;width:100%;max-width:calc(154px * 4.1);mask-image:linear-gradient(90deg,transparent 0%,black 34%);background:var(--scene) right center/cover no-repeat}.scene-1:before{max-width:835px;mask-image:linear-gradient(90deg,transparent 0%,#0003 22%,black 55%)}.scene-7:before{max-width:490px}}
 @media(min-width:801px) and (max-width:1150px){.oo-console-header:before{mask-image:linear-gradient(90deg,transparent 20%,black 78%)}}
 [data-testid=stRadio] label [data-baseweb=radio]>div:first-child{display:none}
 [data-testid=stRadio] label[data-baseweb=radio]>div:first-of-type{display:none}
