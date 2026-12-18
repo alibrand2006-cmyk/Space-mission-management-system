@@ -34,3 +34,20 @@ Run from the root with the project environment active.
 python -m unittest discover -s tests
 python verify_phase4.py
 ```
+
+## Verify registry updates
+
+From the project root, use the same Python environment as the app.
+
+```shell
+python -m unittest discover -s tests
+python verify_phase4.py
+```
+
+The registry integration tests use temporary folders. They check concurrent
+registrations, duplicate launch rejection, fuel after reload and crew release.
+The app serializes registry changes within one Python process. Run only one
+server per data folder. Separate processes do not share this lock.
+
+If a registry fails validation, keep a backup before editing it. Check for
+duplicate fields and non-finite numbers. Restore a known good copy if needed.

@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from services.file_manager import FileManager
-from services.mission_control import MissionControl
+from services.registry import apply_change, get_control
 
 st.set_page_config(page_title="OrbitOps | Mission Control", layout="wide", initial_sidebar_state="expanded")
 style_path = ROOT / "assets" / "style.css"
@@ -23,15 +23,8 @@ def page_module(filename):
     spec.loader.exec_module(module)
     return module
 
-def get_control(manager):
-    return manager.load_state("orbitops.json") if manager.file_exists("orbitops.json") else MissionControl()
-
 def commit(operation):
-    manager = FileManager()
-    control = get_control(manager)
-    result = operation(control)
-    manager.save_state(control, "orbitops.json")
-    return result
+    return apply_change(FileManager(), operation)
 
 def render(filename, fn, writes=False, **kwargs):
     try:

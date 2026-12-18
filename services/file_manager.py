@@ -4,12 +4,29 @@ from models.astronaut import Astronaut
 from models.mission import Mission
 
 import json
+import math
 import os
 import tempfile
 import csv
 
 from pathlib import Path
 from services.mission_control import MissionControl
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON field: {key}")
+        result[key] = value
+    return result
+
+
+def _finite_number(token):
+    value = float(token)
+    if not math.isfinite(value):
+        raise ValueError("Non-finite JSON number.")
+    return value
 
 
 class FileManager:
@@ -96,7 +113,10 @@ class FileManager:
         try:
 
             with path.open("r", encoding="utf-8") as file:
-                data = json.load(file)
+                data = json.load(
+                    file, object_pairs_hook=_unique_object,
+                    parse_float=_finite_number, parse_constant=_finite_number,
+                )
 
         except json.JSONDecodeError as error:
 
