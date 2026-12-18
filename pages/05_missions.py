@@ -139,6 +139,12 @@ def render_registry(missions):
     } for m in result]
     st.caption(f"{len(rows)} of {len(missions)} missions")
     st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, row_height=42)
+    st.download_button(
+        "Download filtered missions (CSV)",
+        data=FileManager.mission_report_bytes(result),
+        file_name="orbitops_missions.csv", mime="text/csv", on_click="ignore",
+        help="Includes objectives and crew IDs for the missions shown above.",
+    )
 
 
 def render_resources(control, mission, commit):
