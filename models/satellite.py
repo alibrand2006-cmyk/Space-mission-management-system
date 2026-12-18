@@ -72,6 +72,15 @@ class Satellite(SpaceVehicle):
 
         self._signal_strength = strength
 
+    
+    def update_status(self, new_status):
+
+        super().update_status(new_status)
+
+        if self.status != "Active":
+            self._signal_strength = 0
+    
+
     def launch(self):
 
         if self.status not in ("Available", "Assigned"):

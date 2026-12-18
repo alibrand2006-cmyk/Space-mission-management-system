@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#0e1117;color:#eef1fa;font:14px system-ui}canvas{width:100%;height:228px}aside{position:absolute;left:4%;top:17%;font:12px monospace;color:#dcb47a}b{display:block;color:white;font:500 21px system-ui;margin:9px 0}</style><canvas></canvas><aside>SIMULATION<b></b><span></span></aside>
+<script>
+const c=document.querySelector('canvas'),g=c.getContext('2d'),done='__EFFECT__'==='complete',start=performance.now(),w=c.width=Math.min(1300,innerWidth*1.4),h=c.height=320;
+const stars=Array.from({length:150},()=>[Math.random()*w,Math.random()*h,Math.random()*1.6]);
+let last=-99;
+function draw(now){
+let t=Math.min(1,(now-start)/(done?1800:6000));if(matchMedia('(prefers-reduced-motion: reduce)').matches)t=1;
+if(now-last<33&&t<1)return requestAnimationFrame(draw);last=now;
+const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#090e18');bg.addColorStop(1,'#233952');g.fillStyle=bg;g.fillRect(0,0,w,h);
+g.fillStyle='#abbdd5';for(let [x,y,r] of stars)g.fillRect(x,(y+100*t*t)%h,r,r);
+g.beginPath();g.arc(w*.6,263+w*1.9+41*t,w*1.9,0,7);g.fillStyle='#101d2a';g.fill();g.strokeStyle='#76abd7';g.lineWidth=2;g.stroke();
+g.save();g.translate(.72*w,done?153:206-181*t*t);
+if(done){
+g.strokeStyle='#69d6b7';g.lineWidth=5;g.beginPath();g.arc(0,0,57,-1.57,-1.57+6.283*t);g.stroke();
+if(t>.7){g.beginPath();g.moveTo(-24,0);g.lineTo(-6,17);g.lineTo(26,-19);g.stroke()}
+}else{
+g.rotate(.32*t*t);
+let f=g.createLinearGradient(0,42,0,142);f.addColorStop(0,'#fffbe3');f.addColorStop(.45,'#f6a650');f.addColorStop(1,'#e2691500');g.fillStyle=f;g.beginPath();g.moveTo(-9,43);g.lineTo(0,130+10*Math.sin(now*.07));g.lineTo(9,43);g.fill();
+g.fillStyle='#87919c';g.fillRect(-11,34,22,12);
+let l=g.createLinearGradient(-12,0,12,0);l.addColorStop(0,'#a4adbf');l.addColorStop(.38,'white');l.addColorStop(1,'#657582');g.fillStyle=l;g.beginPath();g.moveTo(-11,36);g.lineTo(-11,-47);g.quadraticCurveTo(-10,-61,0,-74);g.quadraticCurveTo(10,-61,11,-47);g.lineTo(11,36);g.fill();
+g.fillStyle='#303848';g.fillRect(-11,-33,22,9);g.fillRect(-11,19,22,4);
+for(const x of [-21,11]){g.fillStyle='#c4ccd6';g.fillRect(x,-12,10,50);g.fillStyle='#dfaa63';g.fillRect(x,34,10,6)}
+}
+g.restore();document.querySelector('b').textContent=done?'Mission complete':t<.35?'Liftoff':t<1?'Ascent':'Flight active';
+document.querySelector('span').textContent=done?'Registry updated':'Launch replay';if(t<1)requestAnimationFrame(draw)}
+requestAnimationFrame(draw)
+</script>

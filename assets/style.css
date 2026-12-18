@@ -1,0 +1,173 @@
+/* OrbitOps Command Center — compact, original aerospace interface */
+:root{
+ --oo-navy:#e6f0fa;--oo-navy-deep:#101216;--oo-blue:#4dbed5;
+ --oo-slate:#a2b6cb;--oo-bg:#101216;--oo-surface:#202329;
+ --oo-teal:#42c9a1;--oo-amber:#e4b876;--oo-red:#e17c83;
+ --oo-border:#353940;--oo-muted:#8ea5bd;
+}
+.stApp{background:#101216;color:#e2ebf5;}
+header[data-testid="stHeader"]{background:rgba(8,17,29,.94);height:2.5rem;border-bottom:1px solid #172b3c;}
+[data-testid="stMainBlockContainer"],.main .block-container{
+ max-width:1660px;padding:3.25rem clamp(.8rem,1.65vw,1.85rem) 2rem !important;
+}
+[data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"]{gap:.72rem;}
+[data-testid="stSidebar"]{background:#17191e;border-right:1px solid #353940;}
+[data-testid="stSidebarContent"]{padding-top:.45rem;}
+[data-testid="stSidebarUserContent"]{padding:0 .65rem .85rem;}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"]{gap:.24rem;}
+.oo-brand{display:flex;align-items:center;gap:10px;padding:11px 8px 15px;border-bottom:1px solid #353940;margin-bottom:4px;}
+.oo-brand-mark{width:34px;height:34px;border-radius:10px;border:1px solid #2f7891;background:radial-gradient(ellipse at 40% 30%,#245671,#11293d 65%);position:relative;display:grid;place-items:center;flex-shrink:0;}
+.oo-brand-mark:before{content:"";width:15px;height:15px;border:1.5px solid #78d5e3;border-radius:50%;}
+.oo-brand-mark:after{content:"";width:25px;height:11px;border:1.5px solid #80e1ee;border-radius:50%;position:absolute;transform:rotate(-36deg);}
+.oo-brand-name{font-size:1.08rem;line-height:1.1;font-weight:700;color:#eef6ff;letter-spacing:-.04em;}
+.oo-brand-caption{font-size:.65rem;color:#8ba6bb;letter-spacing:.05em;margin-top:4px;}
+.oo-nav-label{font-size:.66rem;text-transform:uppercase;color:#708ba4;letter-spacing:.08em;margin:13px 10px 4px;font-weight:650;}
+[data-testid="stPageLink"] a,[data-testid="stSidebarNav"] a{border-radius:7px;padding:8px 10px!important;color:#a9bed3;min-height:34px;}
+[data-testid="stPageLink"] a:hover,[data-testid="stSidebarNav"] a:hover{background:#172b40;color:#eaf7ff;}
+[data-testid="stPageLink"] a[aria-current="page"],[data-testid="stSidebarNav"] a[aria-current="page"]{background:#12354a;border-left:2px solid #4dbed5;color:#b4ebfa;}
+[data-testid="stPageLink"] p{font-size:.81rem!important;font-weight:500;}
+.oo-side-foot{border-top:1px solid #353940;margin:16px 8px 0;padding:12px 2px 4px;color:#8199af;font-size:.69rem;line-height:1.7}
+.oo-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#42c9a1;margin-right:7px;box-shadow:0 0 8px #42c9a155}
+.oo-side-foot b{color:#75d9b6;font-weight:600;}
+.oo-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:.7rem .85rem .8rem;background:linear-gradient(104deg,#101d2c,#0e2639);border:1px solid #243c50;border-radius:9px;}
+.oo-topbar-eyebrow{color:#78b9d0;font-size:.64rem;letter-spacing:.115em;text-transform:uppercase;font-weight:650;margin:0 0 .2rem;}
+.oo-topbar-title{font-size:1.45rem!important;line-height:1.18!important;color:#edf6ff!important;margin:0!important;font-weight:650!important;letter-spacing:-.035em!important;}
+.oo-topbar-subtitle{color:#9eb4c9;font-size:.75rem;margin:.25rem 0 0;}
+.oo-topbar-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.oo-status-badge{display:inline-flex;align-items:center;gap:6px;padding:.26rem .55rem;border-radius:5px;background:#142d40;border:1px solid #2b4a60;color:#a9dded;font-size:.67rem;font-weight:650;letter-spacing:.03em;text-transform:uppercase;}
+.oo-status-badge--active{color:#6be0b9;background:#12362f;border-color:#275a49;}.oo-status-badge--standby{color:#e4b876;background:#332b22;border-color:#624b35;}
+.oo-status-dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+.oo-telemetry-code,.oo-section-tag{font-family:Consolas,monospace;color:#829bb1;font-size:.65rem;margin:0;}
+.oo-section-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #353940;padding:.4rem 0 .45rem;margin:.25rem 0;}
+.oo-section-title{font-size:.76rem!important;color:#b2c8dc!important;letter-spacing:.08em;text-transform:uppercase;font-weight:650!important;margin:0!important;}
+.oo-card-heading{font-size:.88rem;font-weight:650;color:#e2edf7;margin:0 0 .1rem;}
+.oo-card-subheading{color:#8ea5bd;font-size:.71rem;margin:0 0 .42rem;}
+[data-testid="stMetric"]{background:#202329;border:1px solid #353940!important;border-radius:8px!important;padding:.55rem .75rem!important;min-height:76px;min-width:0;}
+[data-testid="stMetricLabel"] p{color:#98aec2!important;font-size:.70rem!important;font-weight:550!important;white-space:normal;overflow-wrap:anywhere;line-height:1.25!important;}
+[data-testid="stMetricValue"]{font-size:1.42rem!important;font-weight:650!important;color:#e8f5ff!important;font-variant-numeric:tabular-nums;line-height:1.15!important;}
+[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stVerticalBlock"][style*="border"]{background:#202329!important;border-color:#353940!important;border-radius:8px!important;box-shadow:none!important;}
+[data-testid="stDataFrame"]{border:1px solid #353940;border-radius:7px;overflow:hidden;background:#202329;}
+[data-testid="stForm"]{border-color:#353940!important;background:#191c21;border-radius:8px;}
+[data-testid="stVerticalBlock"] h2{font-size:1.25rem;letter-spacing:-.02em;}
+[data-testid="stVerticalBlock"] h3{font-size:1.02rem;letter-spacing:-.012em;}
+[data-testid="stWidgetLabel"] p{font-size:.75rem!important;color:#a8bdd0!important;font-weight:550;}
+[data-testid="stButton"] button,[data-testid="stFormSubmitButton"] button{border-radius:6px;font-size:.79rem;}
+[data-testid="stButton"] button[kind="primary"],[data-testid="stFormSubmitButton"] button[kind="primary"]{color:#06151e;font-weight:650;}
+[data-testid="stCaptionContainer"]{color:#8ea5bd;}
+[data-testid="stPlotlyChart"]{min-width:0;width:100%;}
+.oo-status-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:.3rem 0;}
+.oo-status-cell{display:flex;justify-content:space-between;align-items:center;background:#17191e;border:1px solid #353940;border-radius:5px;padding:.5rem .6rem;color:#a6bdd2;font-size:.73rem;}
+.oo-status-cell-label{display:flex;align-items:center;gap:5px;}
+.oo-status-swatch{width:7px;height:7px;border-radius:2px;display:inline-block;}
+.oo-status-cell-val{font-weight:650;color:#e2ebf5;font-variant-numeric:tabular-nums;}
+/* Mission console */
+.oo-console-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:.1rem 0 .2rem;}
+.oo-console-header h1{font-size:1.55rem!important;color:#eff7ff!important;margin:0!important;line-height:1.14!important;font-weight:650!important;letter-spacing:-.04em;}
+.oo-console-header p{margin:.27rem 0 0;color:#8ea5bd;font-size:.75rem;}
+.oo-clock{font:11px Consolas,monospace;color:#849bb0;white-space:normal;}
+.oo-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;}
+.oo-kpi{background:#202329;border:1px solid #353940;border-radius:8px;padding:11px 13px;min-width:0;}
+.oo-kpi-label{font-size:.69rem;color:#9cb3c8;margin-bottom:5px;}
+.oo-kpi-value{font-size:1.48rem;font-weight:650;letter-spacing:-.04em;color:#eff6ff;font-variant-numeric:tabular-nums;line-height:1.05;}
+.oo-kpi-value.is-active{color:#6cddc3;}
+.oo-kpi-note{font-size:.65rem;color:#8198af;margin-top:6px;overflow-wrap:anywhere;}
+.oo-panel{background:#202329;border:1px solid #353940;border-radius:8px;overflow:hidden;}
+.oo-panel-header{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #353940;padding:10px 12px;background:#272b32;}
+.oo-panel-header b{font-size:.78rem;color:#e9f3fb;font-weight:650;}
+.oo-panel-header span{font-size:.62rem;color:#81bfd5;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;}
+.oo-panel-body{padding:9px 12px;}
+.oo-vehicle-name{font-size:1.04rem;font-weight:650;color:#eef5fd;margin:1px 0 3px;overflow-wrap:anywhere;}
+.oo-vehicle-meta{color:#89a5bb;font-size:.7rem;line-height:1.5;margin:0 0 8px;overflow-wrap:anywhere;}
+.oo-data-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px solid #30343a;font-size:.72rem;line-height:1.3;}
+.oo-data-row:last-child{border-bottom:0;}.oo-data-row span{color:#91a9bf;overflow-wrap:anywhere;}.oo-data-row b{color:#e2edf6;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere;}
+.oo-gauge{margin:9px 0 5px;}.oo-gauge-head{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;color:#a9bfd1;}.oo-gauge-head b{color:#e5f3fc;font-weight:600;}
+.oo-gauge-track{height:5px;background:#24384c;border-radius:9px;margin-top:6px;overflow:hidden;}.oo-gauge-fill{height:100%;border-radius:9px;background:#4dbed5;}
+.oo-panel-note{font-size:.66rem;color:#809bb2;line-height:1.4;margin:8px 0 0;}
+.oo-state-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;}
+.oo-state{border:1px solid #273b50;border-radius:6px;padding:9px 8px;background:#0c1827;min-width:0;}
+.oo-state b{display:block;font-size:1.06rem;font-weight:650;color:#e6f0fa;}.oo-state span{font-size:.66rem;color:#9bb0c4;overflow-wrap:anywhere;}
+.oo-state-bar{height:3px;background:#30343a;margin-top:8px;border-radius:9px;overflow:hidden;}.oo-state-bar div{height:3px;}
+@media(max-width:900px){.oo-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}.oo-state-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.oo-status-strip{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){.oo-topbar-title{font-size:1.2rem!important;}.oo-console-header h1{font-size:1.3rem!important;}.oo-clock{display:none;}.oo-status-strip{grid-template-columns:1fr;}}
+
+[data-testid="stTabs"] [data-baseweb="tab-list"]{gap:8px;border-bottom:1px solid #353940;}
+[data-testid="stTabs"] [data-baseweb="tab"]{font-size:.78rem;font-weight:550;padding:9px 14px;border-radius:6px 6px 0 0;color:#9cb2c7;}
+[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"]{background:#132b3d;color:#6ed2e5;}
+[data-testid="stTabs"] [data-baseweb="tab-panel"]{padding-top:.55rem;}
+
+@font-face{font-family:Inter;src:url('/app/static/400.woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url('/app/static/500.woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url('/app/static/600.woff2');font-weight:600 900;font-display:swap}
+.stApp{background:#101216;color:#e4eaf2}
+.stApp,.stApp :is(h1,h2,h3,p,input,button,select,[data-baseweb=select]){font-family:Inter,'Segoe UI',sans-serif}
+header[data-testid=stHeader]{background:#101216;border:none}
+[data-testid=stSidebar]{background:#17191e;border-color:#303339}
+[data-testid=stSidebarUserContent]{padding:0 15px 20px}
+.oo-brand{padding:0 9px 23px;gap:14px}
+.oo-brand-mark{border:0;background:none}
+.oo-brand-mark:before{width:25px;height:25px;border:0;background:radial-gradient(circle at 80% 81%,#142133 49%,#76b8de 72%,#e4eaf2)}
+.oo-brand-mark:after{width:39px;height:13px;border-color:#d8a56b;border-top-color:transparent}
+.oo-brand-name{font-size:21px;font-weight:600}
+.oo-brand-caption,.oo-nav-label{font:10px Consolas,monospace;text-transform:uppercase;letter-spacing:.14em;color:#9aaac0}
+.oo-nav-label{margin:20px 10px 5px}
+[data-testid=stPageLink] p{font-size:13px!important;font-weight:500}
+[data-testid=stPageLink] a{transition:background .16s ease}
+[data-testid=stPageLink] a:is([aria-current=page],[aria-selected=true]){background:#36302a!important;box-shadow:inset 3px 0 #d8a56b}
+.oo-console-header{position:relative;isolation:isolate;overflow:hidden;min-height:154px;background:#090f19;padding:22px 3%;border-block:1px solid #28374b;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}
+.oo-console-header:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090f19 1%,#090f19ed 25%,transparent 65%),var(--scene,url('/app/static/earth.jpg')) right center/auto 100% no-repeat}
+.scene-1{min-height:202px}.scene-2{--scene:url('/app/static/ship.jpg')}.scene-3{--scene:url('/app/static/crew.jpg')}.scene-4{--scene:url('/app/static/sat.jpg')}
+.scene-5{--scene:url('/app/static/mars.jpg')}.scene-6{--scene:url('/app/static/launch.jpg')}.scene-7{--scene:url('/app/static/stars.jpg');min-height:92px;flex-direction:row;justify-content:space-between;align-items:center}.scene-8{--scene:url('/app/static/moon.jpg')}
+.oo-console-header h1,.oo-console-header h1.oo-topbar-title{font-size:clamp(25px,2.5vw,38px)!important;font-weight:500!important;letter-spacing:-.045em!important;padding:0!important}
+.scene-1 h1{font-size:clamp(32px,3.3vw,52px)!important}
+.oo-console-header p{color:#c3cfde;font-size:13px;margin:7px 0 0;max-width:39ch;line-height:1.5}
+.oo-topbar-right{flex-direction:row;gap:16px;align-items:center}
+.oo-status-badge{border:0;background:transparent;padding:0;letter-spacing:.09em;font:11px Consolas,monospace}
+.oo-clock{color:#b8c6d7}
+.oo-kpis{display:flex;flex-wrap:wrap;gap:0;background:#1c2026;border-bottom:1px solid #383b41;padding:14px 0;margin-top:-11px}
+.oo-kpi{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px;flex:1 1 170px;padding:4px 2%;border:0;border-left:1px solid #383b41;border-radius:0;background:none}
+.oo-kpi:first-child{border:0}.oo-kpi-value{grid-row:1/3;grid-column:1;font-size:32px;font-weight:500;color:#e4eaf2}
+.oo-kpi-label{color:#e4eaf2;font-size:13px;margin:0}.oo-kpi-note{color:#a9b7c9;font-size:11px;margin:3px 0 0}
+[data-testid=stMetric]{background:transparent!important;border:none!important;border-radius:0!important;border-left:2px solid #967655!important;padding:3px 14px!important;min-height:0}
+[data-testid=stMetricValue] *{font:500 25px Inter,sans-serif!important;color:#e4eaf2}
+[data-testid=stRadio] [role=radiogroup]{border-block:1px solid #2c394a;gap:6px}
+[data-testid=stRadio] label{margin:0!important;padding:10px 14px;border-bottom:2px solid transparent;color:#afbed2;transition:color .15s}
+[data-testid=stRadio] label:has(input:checked){border-color:#d8a56b;color:#edc596}
+[data-testid=stRadio] label:hover{color:white}
+[data-testid=stRadio] label:focus-within{outline:1px solid #5ca9d6}
+[data-testid=stRadio] label>div:first-child{position:absolute;opacity:0;width:1px}
+[data-testid=stRadio] label p{color:inherit!important;font-size:13px!important}
+.oo-panel,.oo-panel-header,[data-testid=stForm]{background:#202329;border-radius:3px;border-color:#353940}
+.oo-panel-header{background:#272b32;padding:13px 16px}.oo-panel-header b,.oo-card-heading{font-size:14px;font-weight:500}
+.oo-panel-body{padding:12px 16px}.oo-data-row,.oo-gauge-head{font-size:12px}.oo-data-row b,.oo-gauge-head b{font:13px Consolas,monospace}
+.oo-vehicle-name{font-size:20px;font-weight:500}.oo-panel-note,.oo-vehicle-meta,.oo-card-subheading,.oo-state span{font-size:11px;color:#a8b8ca}
+.oo-state{background:none;border:0}.oo-state b{font-weight:500;font-size:22px}
+[data-testid=stWidgetLabel] p{font-size:13px!important;color:#b7c6d8!important;font-weight:400}
+[data-testid=stDataFrame]{border-radius:3px;border-color:#344154}
+[data-testid=stForm]{padding:22px!important}
+[data-baseweb=select]>div,[data-baseweb=input],.stApp button{border-radius:4px!important;transition:border-color .15s,background .15s}
+.rail{display:flex;gap:22px;overflow:auto;padding:14px 0;border-top:1px solid #32445a}
+.rail article{min-width:185px;flex:1;border-top:2px solid var(--ink);padding:10px 0;overflow-wrap:anywhere}
+.rail small{color:var(--ink);font:12px Consolas,monospace}.rail strong{display:block;font:500 14px Inter,sans-serif;margin:8px 0}.rail span{color:#a6b7c9;font-size:12px}
+@media(max-width:800px){.oo-console-header:before{background:linear-gradient(90deg,#090f19 0%,#090f19bd 48%,#090f1911),var(--scene,url('/app/static/earth.jpg')) 65% center/auto 100% no-repeat}.oo-console-header p{max-width:65%}.oo-kpi{flex-basis:50%;padding:10px}.oo-kpis{padding:0}.oo-kpi-note{display:none}.oo-kpi-value{font-size:24px}.oo-topbar-right{flex-wrap:wrap}.oo-console-header{padding-left:16px}}
+@media(min-width:801px){.oo-console-header:before{left:auto;width:100%;max-width:calc(154px * 4.1);mask-image:linear-gradient(90deg,transparent 0%,black 34%);background:var(--scene,url('/app/static/earth.jpg')) right center/cover no-repeat}.scene-1:before{max-width:835px;mask-image:linear-gradient(90deg,transparent 0%,#0003 22%,black 55%)}.scene-7:before{max-width:490px}}
+@media(min-width:801px) and (max-width:1150px){.oo-console-header:before{mask-image:linear-gradient(90deg,transparent 20%,black 78%)}}
+[data-testid=stRadio] label [data-baseweb=radio]>div:first-child{display:none}
+[data-testid=stRadio] label[data-baseweb=radio]>div:first-of-type{display:none}
+[data-testid=stRadio] label input{position:absolute;opacity:0}
+[data-testid=stRadio] [role=radiogroup]{width:100%}
+.oo-console-header>div{max-width:100%}.oo-console-header p{max-width:42ch}
+@media(max-width:800px){.oo-console-header p{max-width:65%}}
+@media(min-width:1050px){[data-testid=stSidebar][data-collapsed=false]{min-width:239px!important;max-width:239px!important;width:239px!important}}
+[data-testid=stSidebarUserContent]{padding:0 10px 16px}
+[data-testid=stPageLink] a:hover{background:#292c32}
+[data-testid=stPageLink] a[aria-current], [data-testid=stPageLink] a[aria-selected=true]{background:#393127!important;color:#f2c58e!important}
+[data-testid=stButtonGroup]{padding:5px 0}
+[data-testid=stButtonGroup] button{font-size:13px;background:#1b1e23;border-color:#393d45}
+[data-testid=stButtonGroup] button[aria-pressed=true],[data-testid=stButtonGroup] button[kind*=Active]{background:#392e22!important;color:#f4c897!important;border-color:#97734f!important}
+.oo-panel-header span,.oo-section-title{color:#dbb489!important}
+.oo-nav-label,.oo-brand-caption,.oo-clock,.oo-data-row span,.oo-panel-note,.oo-card-subheading,.oo-kpi-note{color:#afb4bd}
+.oo-vehicle-name,.oo-kpi-label,.oo-panel-header b,.oo-card-heading{color:#efeee9}
+.oo-card-heading{font-size:16px}.oo-card-subheading{font-size:12px}
+[data-testid=stForm] button[kind=primaryFormSubmit],button[kind=primary]{color:#17191e}
+[data-testid=stDataFrame]{border-color:#383c43}
+@media(min-width:1050px){[data-testid=stSidebar][data-collapsed=false] [data-testid=stSidebarContent]{width:100%!important;min-width:0!important}}
