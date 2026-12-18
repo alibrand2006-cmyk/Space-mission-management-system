@@ -32,6 +32,9 @@ def render(filename, fn, writes=False, **kwargs):
     except (OSError, ValueError, KeyError, TypeError) as exc:
         st.error(f"Operational state cannot be loaded: {exc}")
         st.info("Existing data has not been overwritten.")
+        if (ROOT / "data" / "orbitops.previous.json").is_file():
+            st.info("Stop Streamlit and inspect the previous snapshot with "
+                    "`python -m services.recovery`. See README for restore steps.")
         st.stop()
     renderer = getattr(page_module(filename), fn)
     if writes:
