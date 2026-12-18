@@ -51,3 +51,32 @@ server per data folder. Separate processes do not share this lock.
 
 If a registry fails validation, keep a backup before editing it. Check for
 duplicate fields and non-finite numbers. Restore a known good copy if needed.
+
+## Check the installation and export missions
+
+Run `python verify_setup.py` from the installed environment. It checks pinned
+versions, key assets, page syntax, the mission filter and download control,
+and the isolated mission lifecycle. It uses sample records in memory or in
+temporary folders. Run the unit suite separately as described above.
+
+Under **Missions → Mission registry**, choose filters or search, then select
+**Download filtered missions (CSV)**. The file includes objectives and crew
+IDs. With no matches, the download is hidden. The historical launch archive
+has a separate export.
+
+## Recover a registry offline
+
+When the app updates an existing registry, it saves the previous state in
+`data/orbitops.previous.json` before replacing the live file. This is one
+rolling snapshot. The first save in an empty folder has no previous state.
+Keep separate backups for long-term history.
+
+1. Stop Streamlit and copy the entire data folder somewhere safe.
+2. Run `python -m services.recovery` to inspect the previous snapshot without
+   replacing anything. Stop if validation fails or the summary is unexpected.
+3. To roll back, run `python -m services.recovery --restore`. This archives any
+   current registry as `data/orbitops.before-restore-*.json` and replaces
+   `data/orbitops.json`. The flight event log stays unchanged.
+4. Restart Streamlit and check mission status, crew and fuel before continuing.
+
+Keep downloaded reports and registry backups private.
