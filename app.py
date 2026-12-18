@@ -1,5 +1,6 @@
 """OrbitOps — one Streamlit app, shared JSON registry, no external web service."""
 from pathlib import Path
+from base64 import b64encode
 import importlib.util
 import sys
 import streamlit as st
@@ -11,9 +12,27 @@ from services.file_manager import FileManager
 from services.registry import apply_change, get_control
 
 st.set_page_config(page_title="OrbitOps | Mission Control", layout="wide", initial_sidebar_state="expanded")
-style_path = ROOT / "assets" / "style.css"
-if style_path.is_file():
-    st.html("<style>" + style_path.read_text(encoding="utf-8") + "</style>")
+
+HEADER_IMAGES = {
+    "": "earth.jpg",
+    "missions": "mars.jpg",
+    "launch": "launch.jpg",
+    "space-view": "stars.jpg",
+    "spacecraft": "ship.jpg",
+    "satellites": "sat.jpg",
+    "astronauts": "crew.jpg",
+    "analytics": "moon.jpg",
+}
+
+
+@st.cache_resource(show_spinner=False, max_entries=8)
+def page_styles(image_name, image_mtime, css_mtime):
+    # Include only the active image, independent of the host's static URL prefix.
+    css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+    image = (ROOT / "static" / image_name).read_bytes()
+    url = "data:image/jpeg;base64," + b64encode(image).decode("ascii")
+    return css + ".oo-console-header[class] { --scene: url(" + url + ") }"
+
 
 @st.cache_resource(show_spinner=False)
 def page_module(filename):
@@ -68,6 +87,16 @@ pages = {
     ],
 }
 active_page = st.navigation(pages, position="hidden")
+image_name = HEADER_IMAGES[active_page.url_path]
+image_path = ROOT / "static" / image_name
+style_path = ROOT / "assets" / "style.css"
+if style_path.is_file():
+    if image_path.is_file():
+        css = page_styles(image_name, image_path.stat().st_mtime_ns, style_path.stat().st_mtime_ns)
+    else:
+        css = style_path.read_text(encoding="utf-8")
+    st.html("<style>" + css + "</style>")
+
 with st.sidebar:
     st.html("""<div class="oo-brand"><div class="oo-brand-mark" aria-hidden="true"></div>
     <div><div class="oo-brand-name">OrbitOps</div><div class="oo-brand-caption">MISSION CONTROL</div></div></div>""")
