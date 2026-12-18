@@ -8,6 +8,7 @@ import math
 import os
 import tempfile
 import csv
+from io import StringIO
 
 from pathlib import Path
 from services.mission_control import MissionControl
@@ -421,15 +422,8 @@ class FileManager:
                     raise ValueError("Inactive spacecraft has crew.")
 
     
-    def export_missions_csv(self, control):
-
-        if not isinstance(control, MissionControl):
-            raise ValueError("Invalid MissionControl object.")
-
-        self._validate_state(control)
-
-        path = self._data_dir / "missions_report.csv"
-
+    @staticmethod
+    def _write_missions(file, records):
         fields = [
             "mission_id",
             "name",
@@ -441,6 +435,32 @@ class FileManager:
             "crew_members",
             "status"
         ]
+
+        writer = csv.DictWriter(file, fieldnames=fields)
+        writer.writeheader()
+        for record in records:
+            row = record.copy()
+            row["crew_members"] = ", ".join(row["crew_members"])
+            for key, value in row.items():
+                if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
+                    row[key] = "'" + value
+            writer.writerow(row)
+
+    @classmethod
+    def mission_report_bytes(cls, missions):
+        """Export just the selected missions without a shared report file."""
+        with StringIO(newline="") as output:
+            cls._write_missions(output, (m.get_details() for m in missions))
+            return output.getvalue().encode("utf-8-sig")
+
+    def export_missions_csv(self, control):
+
+        if not isinstance(control, MissionControl):
+            raise ValueError("Invalid MissionControl object.")
+
+        self._validate_state(control)
+
+        path = self._data_dir / "missions_report.csv"
 
         temp_path = None
 
@@ -456,34 +476,7 @@ class FileManager:
 
                 temp_path = Path(file.name)
 
-                writer = csv.DictWriter(
-                    file,
-                    fieldnames=fields
-                )
-
-                writer.writeheader()
-
-                for mission in control.get_all_missions():
-
-                    row = mission.copy()
-
-                    row["crew_members"] = ", ".join(
-                        row["crew_members"]
-                    )
-
-                    for key, value in row.items():
-
-                        if value is None:
-                            row[key] = ""
-
-                        elif isinstance(value, str):
-
-                            if value.lstrip().startswith(
-                                ("=", "+", "-", "@")
-                            ):
-                                row[key] = "'" + value
-
-                    writer.writerow(row)
+                self._write_missions(file, control.get_all_missions())
 
             os.replace(temp_path, path)
 
