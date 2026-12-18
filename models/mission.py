@@ -136,10 +136,16 @@ class Mission:
 
         return "Astronaut added successfully."
 
+    
     def remove_crew(self, astronaut_id):
 
         if self.status != "Planned":
             raise ValueError("Crew removal is not allowed.")
+
+        if not isinstance(astronaut_id, str) or not astronaut_id.strip():
+            raise ValueError("Invalid astronaut ID.")
+
+        astronaut_id = astronaut_id.strip()
 
         if astronaut_id not in self._crew_members:
             raise ValueError("Astronaut not found.")
@@ -147,6 +153,7 @@ class Mission:
         self._crew_members.remove(astronaut_id)
 
         return "Astronaut removed successfully."
+
 
     def start_mission(self):
 
@@ -171,6 +178,13 @@ class Mission:
         self._status = "Completed"
 
         return f"{self.name} completed successfully."
+
+    def abort_mission(self):
+        """An interrupted flight uses the registry's existing Cancelled status."""
+        if self.status != "Active":
+            raise ValueError("Only an active flight can be aborted.")
+        self._crew_members.clear()
+        self._status = "Cancelled"
 
     def cancel_mission(self):
 
